@@ -379,71 +379,11 @@
     100% { transform: translateY(112vh) translateX(var(--sway, 24px)) rotate(300deg); }
   }
 
-  /* Приветственный экран */
-  .welcome-screen {
-    position: fixed; inset: 0; z-index: 100;
-    display: flex; align-items: center; justify-content: center;
-    padding: 20px;
-    background: rgba(58, 22, 120, .45);
-    backdrop-filter: blur(10px);
-    transition: opacity .45s ease, visibility .45s ease;
-  }
-  .welcome-screen.hidden {
-    opacity: 0; visibility: hidden; pointer-events: none;
-  }
-  .welcome-card {
-    width: min(92vw, 380px);
-    padding: 28px 24px 24px;
-    border-radius: 28px;
-    background: linear-gradient(150deg, rgba(255,255,255,.94), rgba(240,228,255,.9));
-    border: 1.5px solid rgba(255,255,255,.98);
-    box-shadow: 0 0 35px rgba(255,255,255,.75), 0 0 80px rgba(180, 125, 255, .65), 0 18px 40px rgba(50, 15, 110, .35);
-    color: var(--ink);
-    text-align: center;
-  }
-  .welcome-kicker {
-    font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.4px;
-    color: #8c4bc8; margin-bottom: 6px;
-  }
-  .welcome-title {
-    font-size: clamp(1.65rem, 5vw, 2.15rem);
-    font-weight: 800;
-    background: linear-gradient(135deg, #7b2cbf, #c74fd4, #6b3bd1);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-    margin-bottom: 4px;
-  }
-  .welcome-sub {
-    font-size: .9rem; color: #6d4b9a; margin-bottom: 18px;
-  }
-  .welcome-steps {
-    display: grid; gap: 10px; margin-bottom: 20px;
-  }
-  .welcome-step {
-    display: flex; align-items: center; gap: 12px;
-    background: rgba(255,255,255,.8);
-    border: 1px solid rgba(170,120,240,.35);
-    border-radius: 16px;
-    padding: 10px 14px;
-    font-size: .92rem; font-weight: 600;
-    color: #4b2582;
-    text-align: left;
-  }
-  .welcome-step span {
-    width: 26px; height: 26px; flex: 0 0 26px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #b075ff, #7b33d6);
-    color: #fff; font-weight: 800; font-size: .82rem;
-    display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 0 12px rgba(160, 100, 255, .6);
-  }
-  .welcome-btn { width: 100%; padding: 12px 24px; font-size: .96rem; }
-
   @media (max-height: 680px) {
     .globe-wrap { width: min(58vw, 244px); }
     .goose { width: clamp(74px, 18vw, 112px); }
     .btn { padding: 8px 18px; font-size: .82rem; }
     .name-field { padding: 5px 14px; }
-    .welcome-card { padding: 20px 18px; }
     .fortune-cloud { padding: 9px 12px; font-size: clamp(.72rem, 2vw, .84rem); }
   }
   @media (max-width: 380px) {
@@ -471,20 +411,6 @@
 
 <div class="aurora"></div>
 
-<!-- Приветственный экран -->
-<div class="welcome-screen" id="welcomeScreen">
-  <div class="welcome-card">
-    <div class="welcome-kicker">Сочи Парк Отель представляет</div>
-    <h1 class="welcome-title">Новогодняя магия</h1>
-    <p class="welcome-sub">Снежный шар новогодних предсказаний</p>
-    <div class="welcome-steps">
-      <div class="welcome-step"><span>1</span> Введи своё имя</div>
-      <div class="welcome-step"><span>2</span> Встряхни шар</div>
-    </div>
-    <button class="btn welcome-btn" id="startBtn">Начать</button>
-  </div>
-</div>
-
 <div class="stage">
   <div class="scene" id="scene">
 
@@ -508,7 +434,7 @@
       <div class="globe-wrap" id="globeWrap" role="button" tabindex="0" aria-label="Встряхни снежный шар">
         <div class="sphere">
           <canvas id="snowCanvas"></canvas>
-          <!-- Облачко предсказания теперь внутри сферы -->
+          <!-- Облачко предсказания внутри сферы -->
           <div class="fortune-cloud" id="fortuneCloud"></div>
           <div class="glass-glare"></div>
         </div>
@@ -564,7 +490,7 @@ const FORTUNES = [
   "билет туда, где пахнет мандаринами и морем",
   "утро без будильника и с завтраком в постель",
   "смешной тимбилдинг, который вы будете вспоминать весь год",
-  "зимняя сказка в Сочи Парке и фото, где ты выглядишь на все сто",
+  "зимняя сказка в Сочи Парк Отеле и фото, где ты выглядишь на все сто",
   "новогодний стол, за которым никто не спорит о политике",
   "маленькое чудо в очереди за кофе",
   "снежинка, которая упадёт ровно на твой нос и рассмешит",
@@ -602,7 +528,7 @@ const FORTUNES = [
   "право послать все дедлайны в снежную бабу и уйти на каникулы",
   "оливье, которое наконец-то не закончится к третьему января",
   "шанс блеснуть на корпоративе так, что босс сам принесёт тебе шампанское",
-  "утренник в Сочи Парке, где ты ведёшь себя громче всех детей",
+  "дискотека в Сочи Парк Отеле, где ты ведёшь себя громче всех детей",
   "неожиданная прибавка к зарплате, о которой ты узнаешь из смс между тостами",
   "сосед по номеру, который не храпит, а тайком приносит круассаны",
   "целый год без фразы «давайте созвонимся в 9 утра»",
@@ -817,7 +743,6 @@ function animateSnow(now) {
 /* ================== ВЗАИМОДЕЙСТВИЕ И ПОДСКАЗКИ ================== */
 const scene = $('scene');
 const globeWrap = $('globeWrap');
-const welcomeScreen = $('welcomeScreen');
 const nameHint = $('nameHint');
 const shakeHint = $('shakeHint');
 const userNameInput = $('userName');
@@ -837,15 +762,7 @@ function dismissShakeHint() {
   globeWrap.classList.remove('pulse-ring');
 }
 
-function hideWelcome() {
-  if (!welcomeScreen.classList.contains('hidden')) {
-    welcomeScreen.classList.add('hidden');
-    saveState({ welcomed: true });
-  }
-}
-
 function shakeGlobe(isNewFortune = false) {
-  hideWelcome();
   dismissShakeHint();
   saveState({ hasShaken: true });
 
@@ -877,15 +794,6 @@ globeWrap.addEventListener('keydown', (e) => {
 });
 $('shakeBtn').addEventListener('click', () => shakeGlobe(false));
 $('moreBtn').addEventListener('click', () => shakeGlobe(true));
-$('startBtn').addEventListener('click', () => {
-  hideWelcome();
-  if (!userNameInput.value.trim()) {
-    userNameInput.focus();
-  }
-});
-welcomeScreen.addEventListener('click', (e) => {
-  if (e.target === welcomeScreen) hideWelcome();
-});
 
 userNameInput.addEventListener('input', () => {
   const raw = userNameInput.value.trim();
@@ -913,9 +821,6 @@ window.addEventListener('load', () => {
     dismissShakeHint();
   } else {
     globeWrap.classList.add('pulse-ring');
-  }
-  if (st.welcomed) {
-    welcomeScreen.classList.add('hidden');
   }
 });
 
