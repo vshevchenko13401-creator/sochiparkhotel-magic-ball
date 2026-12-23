@@ -5,7 +5,41 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Новогодняя магия · Сочи Парк Отель</title>
 <link rel="icon" type="image/png" href="assets/logo.png">
+<!-- Шрифт TT Norms через CDN -->
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/tt-norms">
 <style>
+  /* Локальные файлы TT Norms (если загрузишь в assets/fonts/) */
+  @font-face {
+    font-family: 'TT Norms';
+    src: local('TT Norms Regular'),
+         url('assets/fonts/TTNorms-Regular.woff2') format('woff2'),
+         url('assets/fonts/TTNorms-Regular.woff') format('woff'),
+         url('assets/fonts/TTNorms-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'TT Norms';
+    src: local('TT Norms Medium'),
+         url('assets/fonts/TTNorms-Medium.woff2') format('woff2'),
+         url('assets/fonts/TTNorms-Medium.woff') format('woff'),
+         url('assets/fonts/TTNorms-Medium.ttf') format('truetype');
+    font-weight: 500 600;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'TT Norms';
+    src: local('TT Norms Bold'),
+         url('assets/fonts/TTNorms-Bold.woff2') format('woff2'),
+         url('assets/fonts/TTNorms-Bold.woff') format('woff'),
+         url('assets/fonts/TTNorms-Bold.ttf') format('truetype');
+    font-weight: 700 900;
+    font-style: normal;
+    font-display: swap;
+  }
+
   :root {
     --bg-light: #d9c2ff;
     --bg-mid: #b48cf0;
@@ -20,7 +54,7 @@
   html, body {
     width: 100%; height: 100%; overflow: hidden;
     background: radial-gradient(circle at 50% 32%, #eadbff 0%, #c9a3f7 30%, #9b6be0 65%, #6f3cc2 100%);
-    font-family: 'Segoe UI', 'Montserrat', system-ui, sans-serif;
+    font-family: 'TT Norms', 'TT Norms Pro', 'Montserrat', 'Segoe UI', system-ui, sans-serif;
     color: #fff;
     user-select: none;
   }
@@ -441,7 +475,7 @@
 <div class="welcome-screen" id="welcomeScreen">
   <div class="welcome-card">
     <div class="welcome-kicker">Сочи Парк Отель представляет</div>
-    <h1 class="welcome-title">Лиловая магия</h1>
+    <h1 class="welcome-title">Новогодняя магия</h1>
     <p class="welcome-sub">Снежный шар новогодних предсказаний</p>
     <div class="welcome-steps">
       <div class="welcome-step"><span>1</span> Введи своё имя</div>
@@ -530,7 +564,7 @@ const FORTUNES = [
   "билет туда, где пахнет мандаринами и морем",
   "утро без будильника и с завтраком в постель",
   "смешной тимбилдинг, который вы будете вспоминать весь год",
-  "зимняя сказка в Сочи Парк Отеле и фото, где ты выглядишь на все сто",
+  "зимняя сказка в Сочи Парке и фото, где ты выглядишь на все сто",
   "новогодний стол, за которым никто не спорит о политике",
   "маленькое чудо в очереди за кофе",
   "снежинка, которая упадёт ровно на твой нос и рассмешит",
@@ -568,7 +602,7 @@ const FORTUNES = [
   "право послать все дедлайны в снежную бабу и уйти на каникулы",
   "оливье, которое наконец-то не закончится к третьему января",
   "шанс блеснуть на корпоративе так, что босс сам принесёт тебе шампанское",
-  "дискотека в Сочи Парк Отеле, где ты ведёшь себя громче всех детей",
+  "утренник в Сочи Парке, где ты ведёшь себя громче всех детей",
   "неожиданная прибавка к зарплате, о которой ты узнаешь из смс между тостами",
   "сосед по номеру, который не храпит, а тайком приносит круассаны",
   "целый год без фразы «давайте созвонимся в 9 утра»",
